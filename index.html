@@ -1,0 +1,1094 @@
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Youth Space - Tecnologia e Inovação</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;800&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        /* MANTENDO SUAS CORES ORIGINAIS ESTRITAMENTE */
+        --primary: #8b5cf6; /* Roxo Espacial (Mantido) */
+        --secondary: #ec4899; /* NOVO: Rosa Vibrante (Antes era azul/ciano) */
+        --accent: #f43f5e; /* Rosa para destaque */
+        --dark: #0b0f19;
+        --darker: #050505;
+        --light: #f8fafc;
+
+        /* Refinando as transparências para ficar mais profissional */
+        --glass: rgba(20, 25, 40, 0.6);
+        --glass-border: rgba(255, 255, 255, 0.08);
+        --glass-hover: rgba(255, 255, 255, 0.05);
+
+        --gradient-text: linear-gradient(
+          135deg,
+          #fff 30%,
+          #fbcfe8 100%
+        ); /* Ajustado levemente para rosado */
+        --gradient-btn: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--secondary)
+        );
+        --glow: 0 0 80px rgba(139, 92, 246, 0.15);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+        scroll-behavior: smooth;
+      }
+
+      h1,
+      h2,
+      h3,
+      .logo {
+        font-family: "Outfit", sans-serif;
+      }
+
+      body {
+        background-color: var(--darker);
+        color: var(--light);
+        overflow-x: hidden;
+        /* Fundo com mais profundidade - Atualizado RGB do segundo gradiente para Rosa */
+        background-image: radial-gradient(
+            circle at 10% 20%,
+            rgba(139, 92, 246, 0.12),
+            transparent 40%
+          ),
+          radial-gradient(
+            circle at 90% 80%,
+            rgba(236, 72, 153, 0.12),
+            transparent 40%
+          );
+        background-attachment: fixed;
+      }
+
+      /* --- Header Premium --- */
+      header {
+        padding: 20px 5%;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        background: rgba(5, 5, 5, 0.7);
+        backdrop-filter: blur(
+          16px
+        ); /* Blur maior para efeito "frosted glass" premium */
+        -webkit-backdrop-filter: blur(16px);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--glass-border);
+        transition: all 0.3s ease;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+        font-weight: 800;
+        letter-spacing: 1px;
+        color: white;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-transform: uppercase;
+      }
+
+      .logo i {
+        background: var(--gradient-btn);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-size: 1.8rem;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 35px;
+        align-items: center;
+      }
+
+      .nav-links a {
+        color: #94a3b8;
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        transition: 0.3s;
+        position: relative;
+      }
+
+      .nav-links a:not(.nav-cta):hover {
+        color: white;
+      }
+
+      /* Efeito de underline animado no menu */
+      .nav-links a:not(.nav-cta)::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -5px;
+        left: 0;
+        background: var(--secondary);
+        transition: width 0.3s;
+      }
+
+      .nav-links a:not(.nav-cta):hover::after {
+        width: 100%;
+      }
+
+      .nav-cta {
+        padding: 10px 24px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 50px;
+        color: white !important;
+        transition: 0.4s;
+        background: rgba(255, 255, 255, 0.03);
+        font-weight: 600;
+      }
+
+      .nav-cta:hover {
+        border-color: var(--secondary);
+        background: rgba(236, 72, 153, 0.15); /* Atualizado para tom Rosa */
+        box-shadow: 0 0 15px rgba(236, 72, 153, 0.3); /* Atualizado para tom Rosa */
+      }
+
+      /* --- Hero Section --- */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 140px 20px 100px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* Grid Background sutil */
+      .hero::before {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background-image: linear-gradient(
+            rgba(255, 255, 255, 0.03) 1px,
+            transparent 1px
+          ),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 40px 40px;
+        mask-image: radial-gradient(circle, black 40%, transparent 80%);
+        -webkit-mask-image: radial-gradient(circle, black 40%, transparent 80%);
+        opacity: 0.4;
+        z-index: -1;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 20px;
+        background: rgba(139, 92, 246, 0.08);
+        border: 1px solid rgba(139, 92, 246, 0.2);
+        border-radius: 50px;
+        color: #a78bfa;
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin-bottom: 30px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        box-shadow: 0 0 20px rgba(139, 92, 246, 0.1);
+        backdrop-filter: blur(4px);
+      }
+
+      .badge::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        background: var(--secondary);
+        border-radius: 50%;
+        box-shadow: 0 0 8px var(--secondary);
+      }
+
+      .hero-content {
+        max-width: 900px;
+        z-index: 1;
+      }
+
+      .hero-content h1 {
+        font-size: 5rem;
+        line-height: 1.05;
+        margin-bottom: 30px;
+        background: var(--gradient-text);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 800;
+        letter-spacing: -1.5px;
+        text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      }
+
+      .hero-content p {
+        font-size: 1.35rem;
+        color: #94a3b8;
+        max-width: 680px;
+        margin: 0 auto 50px;
+        line-height: 1.7;
+        font-weight: 300;
+      }
+
+      .cta-group {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .main-btn {
+        padding: 18px 48px;
+        background: var(--gradient-btn);
+        color: white;
+        text-decoration: none;
+        border-radius: 14px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        box-shadow: 0 10px 30px -10px rgba(139, 92, 246, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .main-btn:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 40px -10px rgba(139, 92, 246, 0.8);
+      }
+
+      .outline-btn {
+        padding: 18px 48px;
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: white;
+        text-decoration: none;
+        border-radius: 14px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: all 0.3s;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .outline-btn:hover {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.3);
+        transform: translateY(-4px);
+      }
+
+      /* --- Sections General --- */
+      section {
+        padding: 120px 5%;
+      }
+
+      .section-header {
+        text-align: center;
+        margin-bottom: 80px;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .section-header h2 {
+        font-size: 3.2rem;
+        margin-bottom: 20px;
+        letter-spacing: -1px;
+        font-weight: 700;
+      }
+
+      .section-header span {
+        background: var(--gradient-btn);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .section-header p {
+        color: #94a3b8;
+        font-size: 1.2rem;
+        font-weight: 300;
+      }
+
+      /* --- Why Us (Features) --- */
+      .why-us {
+        background: linear-gradient(180deg, var(--darker) 0%, #080a10 100%);
+        border-top: 1px solid var(--glass-border);
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 50px;
+        margin-top: 60px;
+      }
+
+      .feature-item {
+        text-align: center;
+        padding: 20px;
+        transition: 0.3s;
+      }
+
+      .feature-item:hover {
+        transform: translateY(-5px);
+      }
+
+      .feature-icon {
+        width: 70px;
+        height: 70px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 25px;
+        color: var(--secondary);
+        font-size: 1.8rem;
+        box-shadow: 0 0 0px rgba(0, 0, 0, 0);
+        transition: all 0.4s;
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* Brilho interno no ícone */
+      .feature-icon::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 20px;
+        padding: 2px;
+        background: linear-gradient(
+          135deg,
+          transparent,
+          rgba(255, 255, 255, 0.1),
+          transparent
+        );
+        -webkit-mask: linear-gradient(#fff 0 0) content-box,
+          linear-gradient(#fff 0 0);
+        mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+      }
+
+      .feature-item:hover .feature-icon {
+        background: linear-gradient(
+          135deg,
+          rgba(139, 92, 246, 0.2),
+          rgba(236, 72, 153, 0.2)
+        ); /* Gradiente Roxo para Rosa */
+        color: white;
+        border-color: transparent;
+        box-shadow: 0 10px 30px rgba(139, 92, 246, 0.2);
+      }
+
+      .feature-item h4 {
+        font-size: 1.3rem;
+        margin-bottom: 12px;
+        color: white;
+      }
+
+      .feature-item p {
+        color: #94a3b8;
+        font-size: 1rem;
+        line-height: 1.6;
+      }
+
+      /* --- Products Section (Cards) --- */
+      .products-section {
+        position: relative;
+      }
+
+      .grid-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+        gap: 30px;
+      }
+
+      .card {
+        background: var(--glass);
+        border: 1px solid var(--glass-border);
+        backdrop-filter: blur(12px);
+        border-radius: 24px;
+        padding: 40px 35px;
+        transition: all 0.4s ease;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        height: 100%; /* Altura igual */
+      }
+
+      /* Card Hover refinado */
+      .card:hover {
+        transform: translateY(-10px);
+        border-color: rgba(139, 92, 246, 0.4);
+        box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.7),
+          0 0 30px rgba(139, 92, 246, 0.1); /* Glow externo */
+        background: rgba(25, 30, 45, 0.8);
+      }
+
+      .icon-box {
+        width: 60px;
+        height: 60px;
+        border-radius: 14px;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.05) 0%,
+          rgba(255, 255, 255, 0.01) 100%
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 30px;
+        font-size: 1.5rem;
+        color: var(--secondary);
+        border: 1px solid var(--glass-border);
+        box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+      }
+
+      .card h3 {
+        font-size: 1.7rem;
+        margin-bottom: 15px;
+        color: white;
+        font-weight: 700;
+      }
+
+      .card p {
+        color: #94a3b8;
+        line-height: 1.7;
+        margin-bottom: 30px;
+        flex-grow: 1; /* Empurra o botão para o fundo */
+        font-size: 1.05rem;
+      }
+
+      .card-features {
+        list-style: none;
+        margin-bottom: 35px;
+        padding-top: 25px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .card-features li {
+        display: flex;
+        align-items: center;
+        margin-bottom: 14px;
+        color: #cbd5e1;
+        font-size: 0.95rem;
+      }
+
+      .card-features li i {
+        color: var(--primary);
+        margin-right: 12px;
+        font-size: 1rem;
+        filter: drop-shadow(0 0 5px rgba(139, 92, 246, 0.5));
+      }
+
+      .card-btn {
+        width: 100%;
+        padding: 16px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--glass-border);
+        color: white;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-weight: 600;
+        text-align: center;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-size: 1rem;
+      }
+
+      .card-btn:hover {
+        background: var(--gradient-btn);
+        border-color: transparent;
+        color: white;
+        box-shadow: 0 5px 20px rgba(139, 92, 246, 0.4);
+      }
+
+      /* --- Testimonials --- */
+      .testimonial-grid {
+        gap: 40px;
+      }
+
+      .testimonial-card {
+        background: linear-gradient(
+          145deg,
+          rgba(255, 255, 255, 0.03) 0%,
+          rgba(255, 255, 255, 0.01) 100%
+        );
+        padding: 40px 30px;
+        border-radius: 20px;
+        border: 1px solid var(--glass-border);
+        position: relative;
+      }
+
+      /* Quote icon background */
+      .testimonial-card::after {
+        content: "\f10d";
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+        position: absolute;
+        top: 20px;
+        right: 25px;
+        font-size: 2rem;
+        color: rgba(255, 255, 255, 0.03);
+      }
+
+      .stars {
+        color: #fbbf24;
+        margin-bottom: 20px;
+        font-size: 0.9rem;
+        letter-spacing: 2px;
+      }
+
+      .testimonial-text {
+        color: #e2e8f0;
+        font-style: italic;
+        margin-bottom: 25px;
+        line-height: 1.7;
+        font-weight: 300;
+        font-size: 1.05rem;
+      }
+
+      .client-info h5 {
+        font-size: 1.1rem;
+        color: white;
+        font-weight: 700;
+      }
+
+      .client-info span {
+        font-size: 0.9rem;
+        color: var(--secondary);
+        font-weight: 500;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        letter-spacing: 1px;
+      }
+
+      /* --- Footer --- */
+      footer {
+        background: #020305;
+        padding: 80px 5% 40px;
+        border-top: 1px solid var(--glass-border);
+      }
+
+      .footer-content {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 60px;
+        margin-bottom: 60px;
+      }
+
+      .footer-logo h3 {
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-transform: uppercase;
+        font-weight: 800;
+        letter-spacing: 1px;
+      }
+
+      .footer-logo p {
+        color: #64748b;
+        max-width: 320px;
+        line-height: 1.6;
+      }
+
+      .footer-links h4 {
+        margin-bottom: 25px;
+        color: white;
+        font-size: 1.1rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .footer-links ul {
+        list-style: none;
+      }
+
+      .footer-links li {
+        margin-bottom: 15px;
+      }
+
+      .footer-links a {
+        color: #94a3b8;
+        text-decoration: none;
+        transition: 0.3s;
+        display: inline-block;
+      }
+
+      .footer-links a:hover {
+        color: var(--secondary);
+        transform: translateX(5px);
+      }
+
+      .copyright {
+        text-align: center;
+        padding-top: 40px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        color: #475569;
+        font-size: 0.9rem;
+      }
+
+      /* --- WhatsApp Button (Pulse) --- */
+      .whatsapp-float {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: linear-gradient(135deg, #25d366, #128c7e);
+        color: white;
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 35px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        z-index: 2000;
+        transition: 0.3s;
+        text-decoration: none;
+        animation: pulse 2s infinite;
+        border: 2px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .whatsapp-float:hover {
+        transform: scale(1.1) rotate(10deg);
+        box-shadow: 0 15px 30px rgba(37, 211, 102, 0.4);
+      }
+
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+        }
+        70% {
+          box-shadow: 0 0 0 20px rgba(37, 211, 102, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+        }
+      }
+
+      /* Animação Float para ícones */
+      @keyframes float {
+        0% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+        100% {
+          transform: translateY(0px);
+        }
+      }
+
+      .icon-box i {
+        animation: float 4s ease-in-out infinite;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .hero-content h1 {
+          font-size: 3rem;
+        }
+        .hero-content p {
+          font-size: 1.1rem;
+        }
+        header {
+          padding: 15px 20px;
+          background: rgba(5, 5, 5, 0.9);
+        }
+        .nav-links {
+          display: none;
+        } /* Pode ser substituído por menu hambúrguer futuramente */
+        .cta-group {
+          flex-direction: column;
+          width: 100%;
+        }
+        .main-btn,
+        .outline-btn {
+          width: 100%;
+          justify-content: center;
+        }
+        .card {
+          padding: 30px 25px;
+        }
+        .section-header h2 {
+          font-size: 2.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="#" class="logo">
+        <i class="fas fa-rocket"></i>
+        Youth Space
+      </a>
+      <nav class="nav-links">
+        <a href="#inicio">Início</a>
+        <a href="#beneficios">Diferenciais</a>
+        <a href="#solucoes">Soluções</a>
+        <a href="#contato" class="nav-cta">Fale Conosco</a>
+      </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+      <div class="hero-content">
+        <div class="badge">
+          <i class="fas fa-microchip"></i> Tecnologia de Próxima Geração
+        </div>
+        <h1>
+          Inteligência Artificial <br />
+          Para o Seu Dia a Dia
+        </h1>
+        <p>
+          A <strong>Youth Space</strong> traz o futuro até você. Soluções
+          especializadas que transformam saúde, educação e bem-estar através de
+          inteligência digital avançada e intuitiva.
+        </p>
+
+        <div class="cta-group">
+          <a href="#solucoes" class="main-btn">
+            <i class="fas fa-bolt"></i> Ver Soluções
+          </a>
+          <a
+            href="#contato"
+            class="outline-btn"
+            onclick="contactWhatsapp('Quero saber mais sobre as IAs da Youth Space')"
+          >
+            <i class="fab fa-whatsapp"></i> Falar com Consultor
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="beneficios" class="why-us">
+      <div class="section-header">
+        <h2>Por que escolher a <span>Youth Space</span>?</h2>
+        <p>
+          Nossa tecnologia conecta você ao que há de mais moderno, com
+          eficiência e elegância.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-item">
+          <div class="feature-icon"><i class="fas fa-tachometer-alt"></i></div>
+          <h4>Alta Performance</h4>
+          <p>
+            Processamento instantâneo para entregar respostas precisas e rápidas
+            quando você mais precisa.
+          </p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon"><i class="fas fa-user-shield"></i></div>
+          <h4>Segurança Garantida</h4>
+          <p>
+            Protocolos avançados e criptografia de ponta para proteger sua
+            privacidade em cada interação.
+          </p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon"><i class="fas fa-clock"></i></div>
+          <h4>Sempre Disponível</h4>
+          <p>
+            Nossas soluções funcionam 24/7. O suporte que você precisa, na hora
+            exata que você quer.
+          </p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon"><i class="fas fa-magic"></i></div>
+          <h4>Experiência Única</h4>
+          <p>
+            Sistemas que aprendem e se adaptam ao seu estilo para oferecer um
+            atendimento personalizado.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="solucoes" class="products-section">
+      <div class="section-header">
+        <h2>Nossas <span>Soluções</span></h2>
+        <p>
+          Escolha a inteligência ideal para transformar sua rotina com apenas um
+          clique.
+        </p>
+      </div>
+
+      <div class="grid-container">
+        <!-- Card 1 -->
+        <div class="card">
+          <div class="icon-box"><i class="fas fa-brain"></i></div>
+          <h3>IA Psicóloga</h3>
+          <p>
+            Seu espaço seguro para desabafar. Uma mente digital treinada para
+            oferecer acolhimento e suporte emocional contínuo, sem julgamentos.
+          </p>
+          <ul class="card-features">
+            <li><i class="fas fa-check-circle"></i> Acolhimento 24h</li>
+            <li><i class="fas fa-check-circle"></i> Exercícios de ansiedade</li>
+            <li><i class="fas fa-check-circle"></i> Confidencialidade total</li>
+          </ul>
+          <a
+            href="#contato"
+            class="card-btn"
+            onclick="contactWhatsapp('Tenho interesse na IA Psicóloga')"
+          >
+            Adquirir Acesso <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card">
+          <div class="icon-box"><i class="fas fa-heartbeat"></i></div>
+          <h3>IA Cardiologista</h3>
+          <p>
+            Um apoio inteligente para o seu coração. Tire dúvidas sobre saúde,
+            entenda termos técnicos e receba orientações para uma vida mais
+            saudável.
+          </p>
+          <ul class="card-features">
+            <li><i class="fas fa-check-circle"></i> Tira-dúvidas de Saúde</li>
+            <li><i class="fas fa-check-circle"></i> Dicas de Bem-Estar</li>
+            <li><i class="fas fa-check-circle"></i> Apoio Informativo</li>
+          </ul>
+          <a
+            href="#contato"
+            class="card-btn"
+            onclick="contactWhatsapp('Tenho interesse na IA Cardiologista')"
+          >
+            Adquirir Acesso <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card">
+          <div class="icon-box"><i class="fas fa-cube"></i></div>
+          <h3>Avatar 3D Interativo</h3>
+          <p>
+            Conexão real. Um ser virtual tridimensional que conversa, reage e
+            expressa emoções, criando uma experiência de companhia única.
+          </p>
+          <ul class="card-features">
+            <li><i class="fas fa-check-circle"></i> Interação por Voz</li>
+            <li><i class="fas fa-check-circle"></i> Expressões Faciais</li>
+            <li><i class="fas fa-check-circle"></i> Conversa fluida</li>
+          </ul>
+          <a
+            href="#contato"
+            class="card-btn"
+            onclick="contactWhatsapp('Tenho interesse no Avatar 3D')"
+          >
+            Adquirir Acesso <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="card">
+          <div class="icon-box"><i class="fas fa-graduation-cap"></i></div>
+          <h3>IA Professora</h3>
+          <p>
+            Ensino personalizado. Uma tutora que domina todas as matérias e
+            adapta a didática para acelerar seu aprendizado.
+          </p>
+          <ul class="card-features">
+            <li><i class="fas fa-check-circle"></i> Todas as Matérias</li>
+            <li><i class="fas fa-check-circle"></i> Resumos e Explicações</li>
+            <li><i class="fas fa-check-circle"></i> Quiz Interativo</li>
+          </ul>
+          <a
+            href="#contato"
+            class="card-btn"
+            onclick="contactWhatsapp('Tenho interesse na IA Professora')"
+          >
+            Adquirir Acesso <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonials">
+      <div class="section-header">
+        <h2>Quem usa, <span>Aprova</span></h2>
+      </div>
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <div class="stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i
+            ><i class="fas fa-star"></i><i class="fas fa-star"></i
+            ><i class="fas fa-star"></i>
+          </div>
+          <p class="testimonial-text">
+            "A IA Professora da Youth Space salvou meus estudos. Ela explica
+            tudo de forma muito simples e direta. Recomendo demais!"
+          </p>
+          <div class="client-info">
+            <h5>Lucas Mendes</h5>
+            <span>Estudante</span>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i
+            ><i class="fas fa-star"></i><i class="fas fa-star"></i
+            ><i class="fas fa-star"></i>
+          </div>
+          <p class="testimonial-text">
+            "Uso a IA Psicóloga sempre que preciso organizar meus pensamentos. É
+            uma ferramenta incrível de suporte e clareza mental."
+          </p>
+          <div class="client-info">
+            <h5>Mariana Costa</h5>
+            <span>Designer</span>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i
+            ><i class="fas fa-star"></i><i class="fas fa-star"></i
+            ><i class="fas fa-star"></i>
+          </div>
+          <p class="testimonial-text">
+            "O Avatar 3D é surpreendente. A interação é muito natural, parece
+            coisa de filme de ficção científica. Impressionante!"
+          </p>
+          <div class="client-info">
+            <h5>Roberto Almeida</h5>
+            <span>Entusiasta Tech</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A seção FAQ foi removida daqui -->
+
+    <footer id="contato">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <h3>
+            <i class="fas fa-rocket" style="color: var(--primary)"></i> Youth
+            Space
+          </h3>
+          <p>
+            Inovação acessível. Trazendo o poder da inteligência artificial para
+            melhorar sua vida com tecnologia de ponta.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <h4>Links Rápidos</h4>
+          <ul>
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#solucoes">Nossas IAs</a></li>
+            <li><a href="#beneficios">Sobre</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h4>Atendimento</h4>
+          <ul>
+            <li>
+              <a
+                href="#"
+                onclick="contactWhatsapp('Preciso de ajuda com a compra')"
+                >Suporte de Vendas</a
+              >
+            </li>
+            <li>
+              <a href="#" onclick="contactWhatsapp('Tenho uma dúvida técnica')"
+                >Dúvidas Gerais</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <a href="#" class="whatsapp-float" id="waButton" target="_blank">
+      <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+      // Configuração do WhatsApp
+      function contactWhatsapp(msg) {
+        // NÚMERO DE WHATSAPP ATUALIZADO: +55 85 8681-1415
+        const phoneNumber = "558586811415";
+
+        const text = encodeURIComponent(msg);
+        const url = `https://wa.me/${phoneNumber}?text=${text}`;
+        window.open(url, "_blank");
+      }
+
+      const waBtn = document.getElementById("waButton");
+      waBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        contactWhatsapp(
+          "Olá Youth Space! Gostaria de saber mais sobre as IAs."
+        );
+      });
+
+      // Animação de entrada dos elementos com Intersection Observer
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0)";
+          }
+        });
+      }, observerOptions);
+
+      // Seleciona elementos para animar
+      document
+        .querySelectorAll(
+          ".card, .feature-item, .testimonial-card, .section-header"
+        )
+        .forEach((el, index) => {
+          el.style.opacity = "0";
+          el.style.transform = "translateY(40px)";
+          el.style.transition = "all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94)";
+          // Adiciona um pequeno delay escalonado para elementos grid
+          if (
+            el.classList.contains("card") ||
+            el.classList.contains("feature-item")
+          ) {
+            el.style.transitionDelay = `${(index % 4) * 0.1}s`;
+          }
+          observer.observe(el);
+        });
+
+      // A lógica do FAQ (Acordeão) foi removida junto com a seção
+    </script>
+  </body>
+</html>
